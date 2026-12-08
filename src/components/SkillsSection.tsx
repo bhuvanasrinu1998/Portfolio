@@ -26,7 +26,7 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ isDark }) => {
           <h2 className="text-2xl sm:text-4xl font-display font-bold tracking-tight text-balance">
             Technologies & Areas I'm Building With
           </h2>
-          <p className="text-sm text-slate-400 max-w-2xl mt-2 leading-relaxed">
+          <p className={`text-sm max-w-2xl mt-2 leading-relaxed ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
             Technologies practiced and applied in undergraduate engineering coursework, hackathon team builds, and prototype developments.
           </p>
         </div>
@@ -46,11 +46,11 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ isDark }) => {
                 }`}
               >
                 <div className="flex items-center gap-3 pb-4 mb-4 border-b border-slate-200 dark:border-slate-800">
-                  <div className="p-2.5 rounded-xl bg-cyan-500/10 text-cyan-400">
+                  <div className="p-2.5 rounded-xl bg-cyan-500/10 text-cyan-500">
                     <Icon className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-base font-display font-semibold tracking-tight text-slate-100">
+                    <h3 className={`text-base font-display font-bold tracking-tight ${isDark ? 'text-slate-100' : 'text-slate-900'}`}>
                       {group.category}
                     </h3>
                   </div>
@@ -64,16 +64,16 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ isDark }) => {
                       className="flex items-center justify-between text-xs py-1"
                     >
                       <div className="flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-cyan-400/80" />
-                        <span className="font-medium text-slate-200">{skill}</span>
+                        <span className="w-1.5 h-1.5 rounded-full bg-cyan-500" />
+                        <span className={`font-semibold ${isDark ? 'text-slate-200' : 'text-slate-800'}`}>{skill}</span>
                       </div>
-                      <span className="text-[11px] font-mono text-slate-400">active focus</span>
+                      <span className={`text-[11px] font-mono ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>active focus</span>
                     </div>
                   ))}
                 </div>
 
                 {group.note && (
-                  <div className="pt-3 border-t border-slate-200 dark:border-slate-800/60 text-[11px] font-mono text-slate-400">
+                  <div className={`pt-3 border-t border-slate-200 dark:border-slate-800/60 text-[11px] font-mono ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
                     {group.note}
                   </div>
                 )}
@@ -83,8 +83,8 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ isDark }) => {
         </div>
 
         {/* Authentic Engineering Note */}
-        <div className="mt-8 text-center text-xs text-slate-400">
-          Framed authentically as active technologies I work with as a B.Tech CSE (AI/ML) undergraduate, without inflated claims of senior proficiency.
+        <div className={`mt-8 text-center text-xs ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+          Framed authentically as active technologies I work with as a 2nd-year B.Tech CSE (AI/ML) student, without inflated claims of senior proficiency.
         </div>
       </div>
     </section>

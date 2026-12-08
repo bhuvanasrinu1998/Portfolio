@@ -23,26 +23,28 @@ export const NssSection: React.FC<NssSectionProps> = ({ isDark }) => {
                 <Heart className="w-5 h-5 text-rose-400" />
               </div>
               <div>
-                <span className="text-xs font-mono text-cyan-400 uppercase tracking-wider block">
+                <span className="text-xs font-mono text-cyan-600 dark:text-cyan-400 uppercase tracking-wider block font-semibold">
                   Student Involvement & Civic Engagement
                 </span>
-                <h3 className="text-xl font-display font-bold text-slate-100">
+                <h3 className={`text-xl font-display font-bold ${isDark ? 'text-slate-100' : 'text-slate-900'}`}>
                   {NSS_DATA.organization}
                 </h3>
               </div>
             </div>
 
-            <div className="text-xs font-mono text-slate-400">
-              Role: <span className="text-slate-200 font-semibold px-2 py-0.5 rounded bg-slate-800 border border-slate-700">{NSS_DATA.role}</span>
+            <div className={`text-xs font-mono ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+              Role: <span className={`font-semibold px-2 py-0.5 rounded border ${
+                isDark ? 'bg-slate-800 text-slate-200 border-slate-700' : 'bg-slate-100 text-slate-900 border-slate-300'
+              }`}>{NSS_DATA.role}</span>
             </div>
           </div>
 
-          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-3xl">
+          <p className={`text-xs sm:text-sm leading-relaxed max-w-3xl ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>
             {NSS_DATA.description}
           </p>
 
-          <div className="mt-4 flex items-center gap-2 text-xs font-mono text-slate-400">
-            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+          <div className={`mt-4 flex items-center gap-2 text-xs font-mono ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+            <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
             <span>{NSS_DATA.institution}</span>
           </div>
         </div>

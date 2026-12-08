@@ -83,11 +83,11 @@ if (data.success) {
               09. Get in Touch
             </div>
 
-            <h2 className="text-3xl sm:text-5xl font-display font-extrabold tracking-tight text-slate-100 text-balance leading-tight">
+            <h2 className={`text-3xl sm:text-5xl font-display font-extrabold tracking-tight text-balance leading-tight ${isDark ? 'text-slate-100' : 'text-slate-900'}`}>
               Let's Build Something Meaningful.
             </h2>
 
-            <p className="text-sm sm:text-base text-slate-300 leading-relaxed text-pretty">
+            <p className={`text-sm sm:text-base leading-relaxed text-pretty ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>
               I'm always looking to learn, build, collaborate, and explore meaningful problems through technology.
             </p>
 
@@ -95,18 +95,18 @@ if (data.success) {
               {/* Email */}
               <div
                 className={`p-4 rounded-xl border flex items-center justify-between transition-all ${
-                  isDark ? 'bg-slate-900/50 border-slate-800' : 'bg-white border-slate-200'
+                  isDark ? 'bg-slate-900/50 border-slate-800' : 'bg-white border-slate-200 shadow-sm'
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <div className="p-2.5 rounded-lg bg-cyan-500/10 text-cyan-400">
+                  <div className="p-2.5 rounded-lg bg-cyan-500/10 text-cyan-500">
                     <Mail className="w-4 h-4" />
                   </div>
                   <div>
-                    <div className="text-[11px] font-mono text-slate-400">Email Address</div>
+                    <div className={`text-[11px] font-mono ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>Email Address</div>
                     <a
                       href={`mailto:${PERSONAL_INFO.email}`}
-                      className="text-xs font-semibold text-slate-200 hover:text-cyan-400 transition-colors"
+                      className={`text-xs font-semibold transition-colors ${isDark ? 'text-slate-200 hover:text-cyan-400' : 'text-slate-900 hover:text-cyan-600'}`}
                     >
                       {PERSONAL_INFO.email}
                     </a>
@@ -115,10 +115,10 @@ if (data.success) {
 
                 <button
                   onClick={handleCopyEmail}
-                  className="p-2 rounded-lg text-slate-400 hover:text-cyan-400 hover:bg-slate-800/40 transition-colors"
+                  className={`p-2 rounded-lg transition-colors ${isDark ? 'text-slate-400 hover:text-cyan-400 hover:bg-slate-800/40' : 'text-slate-600 hover:text-cyan-600 hover:bg-slate-100'}`}
                   title="Copy email to clipboard"
                 >
-                  {copiedEmail ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
+                  {copiedEmail ? <Check className="w-4 h-4 text-emerald-500" /> : <Copy className="w-4 h-4" />}
                 </button>
               </div>
 
@@ -130,21 +130,21 @@ if (data.success) {
                 className={`p-4 rounded-xl border flex items-center justify-between transition-all ${
                   isDark
                     ? 'bg-slate-900/50 border-slate-800 hover:border-slate-700'
-                    : 'bg-white border-slate-200 hover:border-slate-300'
+                    : 'bg-white border-slate-200 hover:border-slate-300 shadow-sm'
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <div className="p-2.5 rounded-lg bg-indigo-500/10 text-indigo-400">
+                  <div className="p-2.5 rounded-lg bg-indigo-500/10 text-indigo-500">
                     <Linkedin className="w-4 h-4" />
                   </div>
                   <div>
-                    <div className="text-[11px] font-mono text-slate-400">LinkedIn Profile</div>
-                    <span className="text-xs font-semibold text-slate-200 truncate max-w-[240px] sm:max-w-none">
-                      linkedin.com/in/bhuvana-kruthi-bandarupalli-861b96377
+                    <div className={`text-[11px] font-mono ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>LinkedIn Profile</div>
+                    <span className={`text-xs font-semibold truncate max-w-[240px] sm:max-w-none ${isDark ? 'text-slate-200' : 'text-slate-900'}`}>
+                      linkedin.com/in/bhuvana-kruthi-bandarupalli-861b96377/
                     </span>
                   </div>
                 </div>
-                <ArrowUpRight className="w-4 h-4 text-slate-400 shrink-0" />
+                <ArrowUpRight className={`w-4 h-4 shrink-0 ${isDark ? 'text-slate-400' : 'text-slate-500'}`} />
               </a>
 
               {/* GitHub */}
@@ -155,25 +155,25 @@ if (data.success) {
                 className={`p-4 rounded-xl border flex items-center justify-between transition-all ${
                   isDark
                     ? 'bg-slate-900/50 border-slate-800 hover:border-slate-700'
-                    : 'bg-white border-slate-200 hover:border-slate-300'
+                    : 'bg-white border-slate-200 hover:border-slate-300 shadow-sm'
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <div className="p-2.5 rounded-lg bg-slate-800 text-slate-300">
+                  <div className={`p-2.5 rounded-lg ${isDark ? 'bg-slate-800 text-slate-300' : 'bg-slate-100 text-slate-800'}`}>
                     <Github className="w-4 h-4" />
                   </div>
                   <div>
-                    <div className="text-[11px] font-mono text-slate-400">GitHub Profile</div>
-                    <span className="text-xs font-semibold text-slate-200">
+                    <div className={`text-[11px] font-mono ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>GitHub Profile</div>
+                    <span className={`text-xs font-semibold ${isDark ? 'text-slate-200' : 'text-slate-900'}`}>
                       github.com/bhuvanasrinu1998
                     </span>
                   </div>
                 </div>
-                <ArrowUpRight className="w-4 h-4 text-slate-400 shrink-0" />
+                <ArrowUpRight className={`w-4 h-4 shrink-0 ${isDark ? 'text-slate-400' : 'text-slate-500'}`} />
               </a>
             </div>
 
-            <div className="pt-2 text-xs text-slate-400 font-mono">
+            <div className={`pt-2 text-xs font-mono ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
               BVRIT Hyderabad College of Engineering for Women · Hyderabad, India
             </div>
           </div>
@@ -185,17 +185,17 @@ if (data.success) {
                 isDark ? 'bg-slate-900/60 border-slate-800' : 'bg-white border-slate-200 shadow-md'
               }`}
             >
-              <h3 className="text-lg font-display font-semibold tracking-tight text-slate-100 mb-1">
+              <h3 className={`text-lg font-display font-semibold tracking-tight mb-1 ${isDark ? 'text-slate-100' : 'text-slate-900'}`}>
                 Send a Message
               </h3>
-              <p className="text-xs text-slate-400 mb-6">
+              <p className={`text-xs mb-6 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
                 Feel free to connect regarding hackathons, student projects, technical evaluations, or internship opportunities.
               </p>
 
               {submitted && (
-                <div className="mb-6 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-300 flex items-center gap-3 animate-in fade-in">
-                  <Check className="w-5 h-5 text-emerald-400 shrink-0" />
-                  <span>
+                <div className="mb-6 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-700 dark:text-emerald-300 flex items-center gap-3 animate-in fade-in">
+                  <Check className="w-5 h-5 text-emerald-500 shrink-0" />
+                  <span className="font-semibold">
                     Thank you for reaching out! Your message has been noted.
                   </span>
                 </div>
@@ -203,8 +203,8 @@ if (data.success) {
 
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
-                  <label className="block text-xs font-medium text-slate-400 mb-1.5 font-mono">
-                    Name <span className="text-cyan-400">*</span>
+                  <label className={`block text-xs font-semibold mb-1.5 font-mono ${isDark ? 'text-slate-400' : 'text-slate-700'}`}>
+                    Name <span className="text-cyan-500">*</span>
                   </label>
                   <input
                     type="text"
@@ -213,15 +213,15 @@ if (data.success) {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Your Name"
-                    className={`w-full px-3.5 py-2.5 rounded-xl border text-xs text-slate-200 placeholder:text-slate-400 focus:outline-none focus:border-cyan-500 transition-colors ${
-                      isDark ? 'bg-slate-950/60 border-slate-800' : 'bg-slate-50 border-slate-200'
+                    className={`w-full px-3.5 py-2.5 rounded-xl border text-xs placeholder:text-slate-400 focus:outline-none focus:border-cyan-500 transition-colors ${
+                      isDark ? 'bg-slate-950/60 border-slate-800 text-slate-200' : 'bg-slate-50 border-slate-300 text-slate-900'
                     }`}
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-slate-400 mb-1.5 font-mono">
-                    Email <span className="text-cyan-400">*</span>
+                  <label className={`block text-xs font-semibold mb-1.5 font-mono ${isDark ? 'text-slate-400' : 'text-slate-700'}`}>
+                    Email <span className="text-cyan-500">*</span>
                   </label>
                   <input
                     type="email"
@@ -230,15 +230,15 @@ if (data.success) {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="your.email@example.com"
-                    className={`w-full px-3.5 py-2.5 rounded-xl border text-xs text-slate-200 placeholder:text-slate-400 focus:outline-none focus:border-cyan-500 transition-colors ${
-                      isDark ? 'bg-slate-950/60 border-slate-800' : 'bg-slate-50 border-slate-200'
+                    className={`w-full px-3.5 py-2.5 rounded-xl border text-xs placeholder:text-slate-400 focus:outline-none focus:border-cyan-500 transition-colors ${
+                      isDark ? 'bg-slate-950/60 border-slate-800 text-slate-200' : 'bg-slate-50 border-slate-300 text-slate-900'
                     }`}
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-slate-400 mb-1.5 font-mono">
-                    Message <span className="text-cyan-400">*</span>
+                  <label className={`block text-xs font-semibold mb-1.5 font-mono ${isDark ? 'text-slate-400' : 'text-slate-700'}`}>
+                    Message <span className="text-cyan-500">*</span>
                   </label>
                   <textarea
                     name="message"
@@ -247,14 +247,14 @@ if (data.success) {
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Write your message here..."
-                    className={`w-full px-3.5 py-2.5 rounded-xl border text-xs text-slate-200 placeholder:text-slate-400 focus:outline-none focus:border-cyan-500 transition-colors resize-none ${
-                      isDark ? 'bg-slate-950/60 border-slate-800' : 'bg-slate-50 border-slate-200'
+                    className={`w-full px-3.5 py-2.5 rounded-xl border text-xs placeholder:text-slate-400 focus:outline-none focus:border-cyan-500 transition-colors resize-none ${
+                      isDark ? 'bg-slate-950/60 border-slate-800 text-slate-200' : 'bg-slate-50 border-slate-300 text-slate-900'
                     }`}
                   />
                 </div>
 
                 <div className="pt-2 flex items-center justify-between">
-                  <span className="text-[11px] text-slate-400 font-mono">
+                  <span className={`text-[11px] font-mono ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
                     Direct reply via email.
                   </span>
 

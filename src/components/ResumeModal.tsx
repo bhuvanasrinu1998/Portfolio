@@ -1,6 +1,11 @@
 import React, { useState } from 'react';
 import { X, Printer, Download, Copy, Check, FileText } from 'lucide-react';
-import { PERSONAL_INFO, EDUCATION_DATA, SKILLS_DATA, FEATURED_PROJECTS, HACKATHONS_DATA, CERTIFICATIONS_DATA, NSS_DATA, CORE_STRENGTHS } from '../data/portfolioData';
+import {
+  PERSONAL_INFO,
+  EDUCATION_DATA,
+  FEATURED_PROJECTS,
+  NSS_DATA,
+} from '../data/portfolioData';
 
 interface ResumeModalProps {
   isOpen: boolean;
@@ -8,107 +13,125 @@ interface ResumeModalProps {
   isDark: boolean;
 }
 
+const RESUME_HACKATHONS = [
+  { event: 'Adobe University Hackathon 2026', detail: 'Participant.' },
+  { event: 'Smart India Hackathon 2026', detail: 'Team Member, PyroSentinel-GIS.' },
+  {
+    event: 'HackWithHyderabad 3.0',
+    detail: 'Participant, 8-hour technology hackathon organized at Microsoft Office, Hyderabad.',
+  },
+  { event: 'DEMUX 3.0', detail: 'Team Member, SmartBundle AI.' },
+  { event: "NRCM's CodeStorm 2K26", detail: 'Participant, 36-hour national-level hackathon.' },
+  {
+    event: 'Prompt Wars',
+    detail: 'Team Member, FoodLink; advanced from Round 1 to Round 2.',
+  },
+  { event: 'hackFront India – Edition 01, 2026', detail: 'Team Member, TETRATECHS.' },
+  {
+    event: 'WEB2CART / ISTE Full-Stack E-Commerce Challenge',
+    detail: 'Individual Participant.',
+  },
+];
+
+const RESUME_CERTIFICATIONS = [
+  'Anthropic AI Fluency: Frameworks and Foundations – Certificate of Completion.',
+  'TEDx BVRIT Hyderabad – Certificate of Participation.',
+];
+
 export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose, isDark }) => {
   const [copied, setCopied] = useState<boolean>(false);
 
   if (!isOpen) return null;
+
+  const baseUrl = import.meta.env.BASE_URL || '/';
+  const pdfDownloadUrl = `${baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`}Bhuvana_Kruthi_Bandarupalli_Resume.pdf`;
 
   const handlePrint = () => {
     window.print();
   };
 
   const getAtsResumeText = () => {
+    const emailLine = PERSONAL_INFO.collegeEmail
+      ? `${PERSONAL_INFO.email} | ${PERSONAL_INFO.collegeEmail}`
+      : PERSONAL_INFO.email;
+
     return `BHUVANA KRUTHI BANDARUPALLI
-B.Tech CSE (AI/ML) Student | Developer | AI/ML Enthusiast
-Hyderabad, India | Email: ${PERSONAL_INFO.email}
+${PERSONAL_INFO.resumeHeadline}
+${emailLine}
 LinkedIn: ${PERSONAL_INFO.linkedin} | GitHub: ${PERSONAL_INFO.github}
 
 ==================================================
 PROFESSIONAL SUMMARY
 ==================================================
-2nd-year B.Tech Computer Science and Engineering (Artificial Intelligence & Machine Learning) student at BVRIT Hyderabad College of Engineering for Women. Passionate about building practical technology solutions, exploring AI/ML and software engineering, and turning ideas into working applications through hackathons and collaborative team projects.
+Second-year B.Tech Computer Science and Engineering student specializing in Artificial Intelligence and Machine Learning at BVRIT Hyderabad College of Engineering for Women, maintaining a CGPA of ${EDUCATION_DATA.cgpa}. Experienced in collaborative hackathon projects involving AI-powered e-commerce recommendations, food redistribution platforms, and industrial hazard monitoring prototypes. Interested in software development, AI/ML applications, and building practical technology solutions.
 
 ==================================================
 EDUCATION
 ==================================================
-Bachelor of Technology (B.Tech) — Computer Science and Engineering
-Specialization: Artificial Intelligence & Machine Learning
+B.Tech – Computer Science and Engineering
+Specialization: Artificial Intelligence and Machine Learning
 BVRIT Hyderabad College of Engineering for Women
-Status: 2nd Year Undergraduate Student
-Relevant Coursework & Focus Areas:
-- Data Structures & Algorithms, Object-Oriented Programming (Java & Python)
-- Artificial Intelligence, Machine Learning Fundamentals, Recommendation Logic
-- Database Management Systems (SQL & MySQL)
-- Web Development Technologies, REST APIs, Git & Version Control
+CGPA: ${EDUCATION_DATA.cgpa} | Expected Graduation: ${EDUCATION_DATA.expectedGraduation}
 
 ==================================================
 TECHNICAL SKILLS
 ==================================================
-- Programming: Python, Java, JavaScript, SQL
-- Web Development: HTML, CSS, JavaScript, React, Next.js, Node.js
-- AI / ML: Artificial Intelligence, Machine Learning, Generative AI Concepts, AI-Powered Applications, Recommendation Systems
-- Databases: SQL, MySQL, Database Management
-- Tools & Technologies: Git, GitHub, VS Code, REST APIs
+- Programming Languages: Python, Java, JavaScript, SQL
+- Frontend: HTML, CSS, React.js, Next.js, Tailwind CSS
+- Backend: Node.js, Express.js, REST APIs
+- AI/ML: Artificial Intelligence, Machine Learning Fundamentals, Generative AI Concepts, AI-Powered Applications, Recommendation Systems, AI Matching Concepts
+- Databases: SQL, MySQL
+- Developer Tools: Git, GitHub, Visual Studio Code
+- Geospatial: GIS Data Formats, Location-Based Monitoring Concepts
 
 ==================================================
-FEATURED PROJECTS (HACKATHONS / TEAM PROJECTS)
+PROJECTS
 ==================================================
-1. SmartBundle AI [TEAM PROJECT]
-   Event: DEMUX 3.0 Hackathon
-   Technologies: Next.js, React, Tailwind CSS, Python, REST/API Backend, Git/GitHub
-   Repository: https://github.com/sriyukthach/SmartBundle-AI
-   - Engineered an AI-powered e-commerce recommendation and smart bundling solution to provide context-aware product recommendations.
-   - Designed cart-aware recommendation flows that analyze active shopping basket items to propose relevant product combinations.
-   - Built a dashboard interface to visualize bundle pairing affinity and customer checkout value optimization.
+SmartBundle AI – Team Project
+Event: DEMUX 3.0 Hackathon
+Technologies: Next.js, React, Tailwind CSS, Python, REST APIs, Git/GitHub
+Repository: https://github.com/sriyukthach/SmartBundle-AI
+- Developed an AI-powered e-commerce recommendation and smart bundling solution providing context-aware product suggestions.
+- Designed cart-aware recommendation flows that analyze active shopping basket items and propose relevant product combinations.
+- Includes a dashboard for visualizing product bundle affinity and supporting checkout value optimization.
 
-2. PyroSentinel-GIS [TEAM PROJECT]
-   Event: Smart India Hackathon (SIH 2026)
-   Technologies: Python, GIS Data Formats, Web Interface, REST APIs, Git/GitHub
-   Repository: https://github.com/pvsatvika/pyrosentinel-gis
-   - Developed an industrial fire monitoring prototype as a team project for Smart India Hackathon 2026.
-   - Focused on addressing the critical challenge of monitoring and responding to industrial fire risks.
-   - Structured alert propagation logic and location-based hazard monitoring workflows.
+PyroSentinel-GIS – Team Project
+Event: Smart India Hackathon 2026
+Technologies: Python, GIS Data Formats, Web Technologies, REST APIs, Git/GitHub
+Repository: https://github.com/pvsatvika/pyrosentinel-gis
+- Developed an industrial fire monitoring prototype as a team project for Smart India Hackathon 2026.
+- Focused on identifying potential industrial fire hazards using location-based hazard monitoring workflows.
+- Involved alert propagation logic and prototype workflows for hazard monitoring.
 
-3. FoodLink [TEAM PROJECT]
-   Event: Prompt Wars
-   Technologies: React, JavaScript, Node.js / Express, Python AI Matching, REST APIs, Git/GitHub
-   Repository: https://github.com/sriyukthach/FoodLink-AI
-   Achievement: Selected through Round 1 and advanced to Round 2 of Prompt Wars with the FoodLink application.
-   - Developed an AI-powered food redistribution and food-waste management platform connecting surplus food donors, NGOs, and delivery personnel.
-   - Implemented smart matching coordination to streamline urgent pickup routes and reduce perishable food waste.
+FoodLink – Team Project
+Event: Prompt Wars
+Technologies: React, JavaScript, Node.js, Express.js, Python, REST APIs, Git/GitHub
+Repository: https://github.com/sriyukthach/FoodLink-AI
+- Developed an AI-powered food redistribution and food-waste management platform connecting surplus food donors, NGOs, and delivery personnel.
+- Implemented smart matching coordination to streamline pickup routes and reduce perishable food waste.
+- Selected through Round 1 and advanced to Round 2 of Prompt Wars.
 
-==================================================
-HACKATHONS & COMPETITIONS
-==================================================
-- DEMUX 3.0: Team Member | Project: SmartBundle AI (AI-powered e-commerce recommendation & smart bundling)
-- Smart India Hackathon (SIH 2026): Team Member | Project: PyroSentinel-GIS (Industrial fire monitoring prototype)
-- Prompt Wars: Team Member | Project: FoodLink (Selected through Round 1 and advanced to Round 2)
-- WEB2CART / ISTE Full-Stack E-Commerce Challenge: Individual Participant | Project: E-Commerce Interface Challenge (Individual technical challenge)
+E-Commerce Interface Challenge – Individual Project
+Event: WEB2CART / ISTE Full-Stack E-Commerce Challenge
+- Participated as an individual developer.
+- Applied web development concepts to an e-commerce interface.
 
 ==================================================
-CERTIFICATIONS & PARTICIPATION
+HACKATHONS & TECHNICAL COMPETITIONS
 ==================================================
-- Adobe University Hackathon — Certificate of Participation
-- DEMUX 3.0 — Certificate of Participation
-- Smart India Hackathon — Certificate of Participation
-- Anthropic — Certificate of Completion: AI Fluency / Frameworks and Foundations
-- TEDx BVRIT Hyderabad — Certificate of Participation
+${RESUME_HACKATHONS.map((h, i) => `${i + 1}. ${h.event} – ${h.detail}`).join('\n')}
 
 ==================================================
-NSS & INVOLVEMENT
+CERTIFICATIONS & ADDITIONAL PARTICIPATION
 ==================================================
-National Service Scheme (NSS) — Member
-BVRIT Hyderabad College of Engineering for Women
-- Active student volunteer participating in institutional community service, social welfare drives, and civic outreach initiatives.
+${RESUME_CERTIFICATIONS.map((c) => `- ${c}`).join('\n')}
 
 ==================================================
-CORE STRENGTHS
+LEADERSHIP & EXTRACURRICULAR ACTIVITIES
 ==================================================
-- Teamwork & Collaboration: Proven in multi-person hackathon teams delivering software prototypes under deadlines.
-- Problem Solving: Deconstructing problem statements into modular architectures and actionable code.
-- Quick Learning & Adaptability: Rapidly mastering new libraries, APIs, and AI concepts during intensive technical challenges.
-- Communication & Organization: Clearly articulating project ideas and maintaining disciplined Git repository workflows.
-- Curiosity & Creative Thinking: Actively exploring how AI and software can be applied to solve real human problems.
+National Service Scheme (NSS) – Member
+BVRIT Hyderabad College of Engineering for Women.
+Participates in institutional community service, social responsibility, civic awareness, and community welfare initiatives.
 `;
   };
 
@@ -116,16 +139,6 @@ CORE STRENGTHS
     navigator.clipboard.writeText(getAtsResumeText());
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
-  };
-
-  const handleDownloadTxt = () => {
-    const element = document.createElement('a');
-    const file = new Blob([getAtsResumeText()], { type: 'text/plain;charset=utf-8' });
-    element.href = URL.createObjectURL(file);
-    element.download = 'Bhuvana_Kruthi_Bandarupalli_Resume.txt';
-    document.body.appendChild(element);
-    element.click();
-    document.body.removeChild(element);
   };
 
   return (
@@ -140,7 +153,7 @@ CORE STRENGTHS
           <div className="flex items-center gap-2">
             <FileText className="w-4 h-4 text-cyan-400" />
             <span className="font-display font-bold text-xs sm:text-sm">
-              ATS-Friendly Resume Preview (2nd-Year Engineering Student)
+              ATS-Friendly Resume Preview (2nd-Year CSE AI/ML)
             </span>
           </div>
 
@@ -148,19 +161,20 @@ CORE STRENGTHS
             <button
               onClick={handlePrint}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-700 hover:bg-slate-800 text-xs font-medium transition-colors"
-              title="Print or Save as PDF"
+              title="Print Resume"
             >
               <Printer className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Print / PDF</span>
+              <span className="hidden sm:inline">Print</span>
             </button>
-            <button
-              onClick={handleDownloadTxt}
+            <a
+              href={pdfDownloadUrl}
+              download="Bhuvana_Kruthi_Bandarupalli_Resume.pdf"
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-semibold transition-colors"
-              title="Download ATS Resume as .txt"
+              title="Download ATS Resume PDF"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Download Resume</span>
-            </button>
+            </a>
             <button
               onClick={handleCopy}
               className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-700 hover:bg-slate-800 text-xs font-medium transition-colors"
@@ -180,173 +194,223 @@ CORE STRENGTHS
         </div>
 
         {/* ATS-Friendly Document Container */}
-        <div className="flex-1 overflow-y-auto p-6 sm:p-10 space-y-6 text-xs sm:text-sm font-sans leading-relaxed selection:bg-cyan-500/20">
-          {/* Header */}
+        <div className={`flex-1 overflow-y-auto p-6 sm:p-10 space-y-6 text-xs sm:text-sm font-sans leading-relaxed selection:bg-cyan-500/20 ${isDark ? 'text-slate-200' : 'text-slate-800'}`}>
+          {/* Header / Contact Information */}
           <div className="border-b border-slate-200 dark:border-slate-800 pb-5 text-center sm:text-left sm:flex sm:justify-between sm:items-start">
             <div>
-              <h1 className="text-xl sm:text-2xl font-display font-extrabold tracking-tight">
+              <h1 className={`text-xl sm:text-2xl font-display font-extrabold tracking-tight uppercase ${isDark ? 'text-white' : 'text-slate-900'}`}>
                 {PERSONAL_INFO.name}
               </h1>
-              <p className="text-xs sm:text-sm font-medium text-cyan-400 mt-0.5">
-                B.Tech CSE (AI/ML) Student | Developer | AI/ML Enthusiast
+              <p className="text-xs sm:text-sm font-semibold text-cyan-600 dark:text-cyan-400 mt-0.5">
+                {PERSONAL_INFO.resumeHeadline}
               </p>
-              <p className="text-xs text-slate-400 mt-1">
-                {PERSONAL_INFO.college} · {PERSONAL_INFO.location}
+              <p className={`text-xs mt-1 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                {PERSONAL_INFO.college}
               </p>
             </div>
-            <div className="mt-3 sm:mt-0 text-xs text-slate-400 sm:text-right space-y-0.5 font-mono">
-              <div>Email: {PERSONAL_INFO.email}</div>
-              <div>GitHub: github.com/bhuvanasrinu1998</div>
-              <div>LinkedIn: linkedin.com/in/bhuvana-kruthi-bandarupalli-861b96377</div>
+            <div className={`mt-3 sm:mt-0 text-xs sm:text-right space-y-0.5 font-mono ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+              <div>
+                Personal Email:{' '}
+                <a href={`mailto:${PERSONAL_INFO.email}`} className="text-cyan-600 dark:text-cyan-400 hover:underline font-semibold">
+                  {PERSONAL_INFO.email}
+                </a>
+              </div>
+              {PERSONAL_INFO.collegeEmail && (
+                <div>
+                  College Email:{' '}
+                  <a href={`mailto:${PERSONAL_INFO.collegeEmail}`} className="text-cyan-600 dark:text-cyan-400 hover:underline font-semibold">
+                    {PERSONAL_INFO.collegeEmail}
+                  </a>
+                </div>
+              )}
+              <div>
+                GitHub:{' '}
+                <a href={PERSONAL_INFO.github} target="_blank" rel="noopener noreferrer" className="text-cyan-600 dark:text-cyan-400 hover:underline font-semibold">
+                  github.com/bhuvanasrinu1998
+                </a>
+              </div>
+              <div>
+                LinkedIn:{' '}
+                <a href={PERSONAL_INFO.linkedin} target="_blank" rel="noopener noreferrer" className="text-cyan-600 dark:text-cyan-400 hover:underline font-semibold">
+                  linkedin.com/in/bhuvana-kruthi-bandarupalli-861b96377/
+                </a>
+              </div>
             </div>
           </div>
 
-          {/* 1. Professional Summary */}
+          {/* Professional Summary */}
           <section>
-            <h2 className="text-xs font-mono uppercase tracking-wider text-cyan-400 font-bold mb-1.5">
-              1. Professional Summary
+            <h2 className="text-xs font-mono uppercase tracking-wider text-cyan-600 dark:text-cyan-400 font-bold mb-1.5">
+              Professional Summary
             </h2>
-            <p className="text-xs text-slate-300 leading-relaxed">
-              2nd-year B.Tech Computer Science and Engineering (Artificial Intelligence & Machine Learning) student at BVRIT Hyderabad College of Engineering for Women. Passionate about building practical technology solutions, exploring AI/ML and software engineering, and turning ideas into working applications through hackathons and collaborative team projects.
+            <p className={`text-xs leading-relaxed ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>
+              Second-year B.Tech Computer Science and Engineering student specializing in Artificial Intelligence and Machine Learning at BVRIT Hyderabad College of Engineering for Women, maintaining a CGPA of {EDUCATION_DATA.cgpa}. Experienced in collaborative hackathon projects involving AI-powered e-commerce recommendations, food redistribution platforms, and industrial hazard monitoring prototypes. Interested in software development, AI/ML applications, and building practical technology solutions.
             </p>
           </section>
 
-          {/* 2. Education */}
+          {/* Education */}
           <section>
-            <h2 className="text-xs font-mono uppercase tracking-wider text-cyan-400 font-bold mb-1.5">
-              2. Education
+            <h2 className="text-xs font-mono uppercase tracking-wider text-cyan-600 dark:text-cyan-400 font-bold mb-1.5">
+              Education
             </h2>
             <div className="border-l-2 border-cyan-500/40 pl-3 space-y-1">
               <div className="flex flex-wrap justify-between items-baseline">
-                <span className="font-semibold text-xs sm:text-sm text-slate-200">
-                  {EDUCATION_DATA.degree}
+                <span className={`font-semibold text-xs sm:text-sm ${isDark ? 'text-slate-200' : 'text-slate-900'}`}>
+                  B.Tech – Computer Science and Engineering
                 </span>
-                <span className="text-xs font-mono text-cyan-400">{EDUCATION_DATA.yearStatus}</span>
+                <span className="text-xs font-mono text-cyan-600 dark:text-cyan-400 font-semibold">
+                  Expected Graduation: {EDUCATION_DATA.expectedGraduation}
+                </span>
               </div>
-              <div className="text-xs text-slate-300 font-medium">
-                Specialization: {EDUCATION_DATA.specialization}
+              <div className="flex flex-wrap justify-between items-baseline">
+                <span className={`text-xs font-medium ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>
+                  Specialization: Artificial Intelligence and Machine Learning
+                </span>
+                <span className="text-xs font-mono text-emerald-600 dark:text-emerald-400 font-bold">
+                  CGPA: {EDUCATION_DATA.cgpa}
+                </span>
               </div>
-              <div className="text-xs text-slate-400">{EDUCATION_DATA.institution}</div>
-              <p className="text-xs text-slate-400 pt-1">
-                Coursework Areas: Data Structures & Algorithms, Object-Oriented Programming (Java/Python), Artificial Intelligence & Machine Learning Fundamentals, Database Management Systems (SQL), Web Development, and REST APIs.
-              </p>
+              <div className={`text-xs ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                {EDUCATION_DATA.institution}
+              </div>
             </div>
           </section>
 
-          {/* 3. Technical Skills */}
+          {/* Technical Skills */}
           <section>
-            <h2 className="text-xs font-mono uppercase tracking-wider text-cyan-400 font-bold mb-2">
-              3. Technical Skills (Technologies & Areas I'm Building With)
+            <h2 className="text-xs font-mono uppercase tracking-wider text-cyan-600 dark:text-cyan-400 font-bold mb-2">
+              Technical Skills
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
               <div>
-                <span className="font-semibold text-slate-200">Programming:</span>{' '}
-                <span className="text-slate-400">Python, Java, JavaScript, SQL</span>
+                <span className={`font-semibold ${isDark ? 'text-slate-200' : 'text-slate-900'}`}>Programming Languages:</span>{' '}
+                <span className={isDark ? 'text-slate-400' : 'text-slate-600'}>Python, Java, JavaScript, SQL</span>
               </div>
               <div>
-                <span className="font-semibold text-slate-200">Web Development:</span>{' '}
-                <span className="text-slate-400">HTML, CSS, JavaScript, React, Next.js, Node.js</span>
+                <span className={`font-semibold ${isDark ? 'text-slate-200' : 'text-slate-900'}`}>Frontend:</span>{' '}
+                <span className={isDark ? 'text-slate-400' : 'text-slate-600'}>HTML, CSS, React.js, Next.js, Tailwind CSS</span>
               </div>
               <div>
-                <span className="font-semibold text-slate-200">AI / ML:</span>{' '}
-                <span className="text-slate-400">Artificial Intelligence, Machine Learning, Generative AI Concepts, Recommendation Systems</span>
+                <span className={`font-semibold ${isDark ? 'text-slate-200' : 'text-slate-900'}`}>Backend:</span>{' '}
+                <span className={isDark ? 'text-slate-400' : 'text-slate-600'}>Node.js, Express.js, REST APIs</span>
               </div>
               <div>
-                <span className="font-semibold text-slate-200">Databases:</span>{' '}
-                <span className="text-slate-400">SQL, MySQL, Database Management</span>
+                <span className={`font-semibold ${isDark ? 'text-slate-200' : 'text-slate-900'}`}>Databases:</span>{' '}
+                <span className={isDark ? 'text-slate-400' : 'text-slate-600'}>SQL, MySQL</span>
+              </div>
+              <div>
+                <span className={`font-semibold ${isDark ? 'text-slate-200' : 'text-slate-900'}`}>Developer Tools:</span>{' '}
+                <span className={isDark ? 'text-slate-400' : 'text-slate-600'}>Git, GitHub, Visual Studio Code</span>
+              </div>
+              <div>
+                <span className={`font-semibold ${isDark ? 'text-slate-200' : 'text-slate-900'}`}>Geospatial:</span>{' '}
+                <span className={isDark ? 'text-slate-400' : 'text-slate-600'}>GIS Data Formats, Location-Based Monitoring Concepts</span>
               </div>
               <div className="sm:col-span-2">
-                <span className="font-semibold text-slate-200">Tools:</span>{' '}
-                <span className="text-slate-400">Git, GitHub, VS Code, REST APIs</span>
+                <span className={`font-semibold ${isDark ? 'text-slate-200' : 'text-slate-900'}`}>AI/ML:</span>{' '}
+                <span className={isDark ? 'text-slate-400' : 'text-slate-600'}>
+                  Artificial Intelligence, Machine Learning Fundamentals, Generative AI Concepts, AI-Powered Applications, Recommendation Systems, AI Matching Concepts
+                </span>
               </div>
             </div>
           </section>
 
-          {/* 4. Featured Projects (Hackathons) */}
+          {/* Projects */}
           <section>
-            <h2 className="text-xs font-mono uppercase tracking-wider text-cyan-400 font-bold mb-2">
-              4. Featured Projects (Real Hackathon / Team Projects)
+            <h2 className="text-xs font-mono uppercase tracking-wider text-cyan-600 dark:text-cyan-400 font-bold mb-2">
+              Projects
             </h2>
             <div className="space-y-3">
               {FEATURED_PROJECTS.map((proj) => (
-                <div key={proj.id} className="border-l-2 border-slate-700 pl-3">
+                <div key={proj.id} className="border-l-2 border-slate-600 dark:border-slate-700 pl-3">
                   <div className="flex flex-wrap items-baseline justify-between">
-                    <span className="font-semibold text-xs sm:text-sm text-slate-200">
-                      {proj.title} <span className="text-cyan-400 font-mono text-[11px] font-normal">[{proj.type}]</span>
+                    <span className={`font-semibold text-xs sm:text-sm ${isDark ? 'text-slate-200' : 'text-slate-900'}`}>
+                      {proj.title} –{' '}
+                      <span className="text-cyan-600 dark:text-cyan-400 font-mono text-[11px] font-semibold">
+                        {proj.type === 'TEAM PROJECT' ? 'Team Project' : 'Individual Project'}
+                      </span>
                     </span>
-                    <span className="text-[11px] font-mono text-slate-400">{proj.event}</span>
+                    <span className={`text-[11px] font-mono ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>{proj.event}</span>
                   </div>
-                  <p className="text-xs text-slate-300 mt-1 leading-relaxed">{proj.description}</p>
-                  <div className="text-[11px] font-mono text-slate-400 mt-1">
-                    Tech: {proj.technologies.join(', ')}
+                  <p className={`text-xs mt-1 leading-relaxed ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>{proj.description}</p>
+                  <div className={`text-[11px] font-mono mt-1 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                    Technologies: {proj.technologies.join(', ')} ·{' '}
+                    <a
+                      href={proj.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-cyan-600 dark:text-cyan-400 hover:underline font-semibold"
+                    >
+                      {proj.githubUrl}
+                    </a>
                   </div>
                   {proj.milestone && (
-                    <div className="text-[11px] font-mono text-emerald-400 mt-0.5">
-                      Milestone: {proj.milestone}
+                    <div className="text-[11px] font-mono text-emerald-600 dark:text-emerald-400 font-bold mt-0.5">
+                      {proj.milestone}
                     </div>
                   )}
                 </div>
               ))}
+
+              {/* Project 4: WEB2CART Individual Project */}
+              <div className="border-l-2 border-slate-600 dark:border-slate-700 pl-3">
+                <div className="flex flex-wrap items-baseline justify-between">
+                  <span className={`font-semibold text-xs sm:text-sm ${isDark ? 'text-slate-200' : 'text-slate-900'}`}>
+                    E-Commerce Interface Challenge –{' '}
+                    <span className="text-cyan-600 dark:text-cyan-400 font-mono text-[11px] font-semibold">
+                      Individual Project
+                    </span>
+                  </span>
+                  <span className={`text-[11px] font-mono ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                    WEB2CART / ISTE Full-Stack E-Commerce Challenge
+                  </span>
+                </div>
+                <p className={`text-xs mt-1 leading-relaxed ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>
+                  Participated as an individual developer. Applied web development concepts to an e-commerce interface.
+                </p>
+              </div>
             </div>
           </section>
 
-          {/* 5. Hackathons & Competitions */}
+          {/* Hackathons & Technical Competitions */}
           <section>
-            <h2 className="text-xs font-mono uppercase tracking-wider text-cyan-400 font-bold mb-2">
-              5. Hackathons & Competitions
+            <h2 className="text-xs font-mono uppercase tracking-wider text-cyan-600 dark:text-cyan-400 font-bold mb-2">
+              Hackathons & Technical Competitions
             </h2>
-            <div className="space-y-2 text-xs">
-              {HACKATHONS_DATA.map((h, idx) => (
-                <div key={idx} className="flex flex-wrap items-baseline justify-between gap-1">
-                  <div>
-                    <span className="font-semibold text-slate-200">{h.eventName}</span>
-                    <span className="text-slate-400"> — Role: {h.role} | Project: {h.project}</span>
-                    {h.achievement && (
-                      <div className="text-emerald-400 text-[11px] font-mono">{h.achievement}</div>
-                    )}
-                  </div>
+            <div className="space-y-1.5 text-xs">
+              {RESUME_HACKATHONS.map((h, idx) => (
+                <div key={idx}>
+                  <span className={`font-semibold ${isDark ? 'text-slate-200' : 'text-slate-900'}`}>{h.event}</span>
+                  <span className={isDark ? 'text-slate-400' : 'text-slate-600'}> – {h.detail}</span>
                 </div>
               ))}
             </div>
           </section>
 
-          {/* 6. Certifications */}
+          {/* Certifications & Additional Participation (no hackathon duplication) */}
           <section>
-            <h2 className="text-xs font-mono uppercase tracking-wider text-cyan-400 font-bold mb-2">
-              6. Certifications & Participation
+            <h2 className="text-xs font-mono uppercase tracking-wider text-cyan-600 dark:text-cyan-400 font-bold mb-2">
+              Certifications & Additional Participation
             </h2>
-            <ul className="list-disc list-inside text-xs text-slate-400 space-y-1">
-              {CERTIFICATIONS_DATA.map((cert, idx) => (
-                <li key={idx}>
-                  <strong className="text-slate-200">{cert.title}</strong> — {cert.type} ({cert.organization})
-                  {cert.details && <span className="text-slate-400"> · {cert.details}</span>}
+            <ul className="list-disc list-inside text-xs space-y-1">
+              {RESUME_CERTIFICATIONS.map((cert, idx) => (
+                <li key={idx} className={isDark ? 'text-slate-300' : 'text-slate-700'}>
+                  {cert}
                 </li>
               ))}
             </ul>
           </section>
 
-          {/* 7. NSS / Involvement */}
+          {/* Leadership & Extracurricular Activities */}
           <section>
-            <h2 className="text-xs font-mono uppercase tracking-wider text-cyan-400 font-bold mb-1.5">
-              7. NSS / Student Involvement
+            <h2 className="text-xs font-mono uppercase tracking-wider text-cyan-600 dark:text-cyan-400 font-bold mb-1.5">
+              Leadership & Extracurricular Activities
             </h2>
-            <div className="text-xs text-slate-300">
-              <strong className="text-slate-200">{NSS_DATA.organization}</strong> — {NSS_DATA.role}, {NSS_DATA.institution}
-              <p className="text-slate-400 mt-0.5">{NSS_DATA.description}</p>
-            </div>
-          </section>
-
-          {/* 8. Core Strengths */}
-          <section>
-            <h2 className="text-xs font-mono uppercase tracking-wider text-cyan-400 font-bold mb-1.5">
-              8. Core Strengths
-            </h2>
-            <div className="text-xs text-slate-400 flex flex-wrap gap-x-3 gap-y-1">
-              {CORE_STRENGTHS.map((s, idx) => (
-                <span key={idx} className="text-slate-300">
-                  • {s.name}
-                </span>
-              ))}
+            <div className={`text-xs ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>
+              <strong className={isDark ? 'text-slate-200 font-semibold' : 'text-slate-900 font-bold'}>{NSS_DATA.organization} – {NSS_DATA.role}</strong>, {NSS_DATA.institution}.
+              <p className={`mt-0.5 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                Participates in institutional community service, social responsibility, civic awareness, and community welfare initiatives.
+              </p>
             </div>
           </section>
         </div>

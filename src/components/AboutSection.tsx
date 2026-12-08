@@ -30,7 +30,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ isDark }) => {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           {/* First-person narrative */}
-          <div className="lg:col-span-7 space-y-4 text-sm sm:text-base leading-relaxed text-slate-300">
+          <div className={`lg:col-span-7 space-y-4 text-sm sm:text-base leading-relaxed ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>
             {ABOUT_TEXT.map((paragraph, index) => (
               <p key={index} className="text-pretty">
                 {paragraph}
@@ -43,27 +43,27 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ isDark }) => {
                 isDark ? 'border-slate-800' : 'border-slate-200'
               } grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-sans`}
             >
-              <div className="p-3.5 rounded-xl border border-slate-800/80 bg-slate-900/30">
-                <span className="text-slate-400 block mb-1 font-mono">Current Status</span>
-            <span className="font-semibold text-slate-100">
-              B.Tech CSE (AI/ML) Undergraduate
-            </span>
+              <div className={`p-3.5 rounded-xl border ${isDark ? 'border-slate-800/80 bg-slate-900/30' : 'border-slate-200 bg-white shadow-xs'}`}>
+                <span className={`block mb-1 font-mono ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>Current Status</span>
+                <span className={`font-semibold ${isDark ? 'text-slate-100' : 'text-slate-900'}`}>
+                  2nd-Year B.Tech Student (Undergraduate)
+                </span>
               </div>
-              <div className="p-3.5 rounded-xl border border-slate-800/80 bg-slate-900/30">
-                <span className="text-slate-400 block mb-1 font-mono">Institution</span>
-                <span className="font-semibold text-slate-100">
+              <div className={`p-3.5 rounded-xl border ${isDark ? 'border-slate-800/80 bg-slate-900/30' : 'border-slate-200 bg-white shadow-xs'}`}>
+                <span className={`block mb-1 font-mono ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>Institution</span>
+                <span className={`font-semibold ${isDark ? 'text-slate-100' : 'text-slate-900'}`}>
                   BVRIT Hyderabad College of Engineering for Women
                 </span>
               </div>
-              <div className="p-3.5 rounded-xl border border-slate-800/80 bg-slate-900/30">
-                <span className="text-slate-400 block mb-1 font-mono">Discipline</span>
-                <span className="font-semibold text-slate-100">
+              <div className={`p-3.5 rounded-xl border ${isDark ? 'border-slate-800/80 bg-slate-900/30' : 'border-slate-200 bg-white shadow-xs'}`}>
+                <span className={`block mb-1 font-mono ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>Discipline</span>
+                <span className={`font-semibold ${isDark ? 'text-slate-100' : 'text-slate-900'}`}>
                   CSE (Artificial Intelligence & Machine Learning)
                 </span>
               </div>
-              <div className="p-3.5 rounded-xl border border-slate-800/80 bg-slate-900/30">
-                <span className="text-slate-400 block mb-1 font-mono">Primary Focus</span>
-                <span className="font-semibold text-cyan-400">
+              <div className={`p-3.5 rounded-xl border ${isDark ? 'border-slate-800/80 bg-slate-900/30' : 'border-slate-200 bg-white shadow-xs'}`}>
+                <span className={`block mb-1 font-mono ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>Primary Focus</span>
+                <span className={`font-semibold ${isDark ? 'text-cyan-400' : 'text-cyan-700'}`}>
                   AI/ML Applications & Practical Software Development
                 </span>
               </div>
@@ -72,7 +72,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ isDark }) => {
 
           {/* Right Column: Key Areas I Enjoy */}
           <div className="lg:col-span-5 space-y-3">
-            <div className="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">
+            <div className={`text-xs font-mono uppercase tracking-wider mb-2 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
               What I Enjoy & Practice
             </div>
 
@@ -87,10 +87,10 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ isDark }) => {
                       : 'bg-white border-slate-200 hover:border-slate-300 shadow-sm'
                   }`}
                 >
-                  <div className="p-2 rounded-lg bg-cyan-500/10 text-cyan-400 shrink-0">
+                  <div className="p-2 rounded-lg bg-cyan-500/10 text-cyan-500 shrink-0">
                     <Icon className="w-4 h-4" />
                   </div>
-                  <span className="text-xs sm:text-sm font-medium text-slate-200">
+                  <span className={`text-xs sm:text-sm font-semibold ${isDark ? 'text-slate-200' : 'text-slate-800'}`}>
                     {item.text}
                   </span>
                 </div>

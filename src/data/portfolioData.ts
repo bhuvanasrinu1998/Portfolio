@@ -3,7 +3,7 @@ export interface Project {
   title: string;
   tagline: string;
   event: string;
-  type: 'TEAM PROJECT';
+  type: 'TEAM PROJECT' | 'INDIVIDUAL PROJECT';
   description: string;
   highlights: string[];
   technologies: string[];
@@ -17,12 +17,15 @@ export interface Project {
 }
 
 export interface EducationItem {
+  degree: string;
+  specialization: string;
   institution: string;
-  duration: string;
-  qualification: string;
-  score?: string;
-  description: string;
+  yearStatus: string;
+  cgpa: string;
+  expectedGraduation: string;
+  focusAreas: string[];
 }
+
 export interface SkillGroup {
   category: string;
   skills: string[];
@@ -31,7 +34,10 @@ export interface SkillGroup {
 
 export interface HackathonEntry {
   eventName: string;
-  project: string;
+  eventSubtitle?: string;
+  organization?: string;
+  team?: string;
+  project?: string;
   role: string;
   focus: string;
   achievement?: string;
@@ -41,23 +47,30 @@ export interface HackathonEntry {
 export interface CertificationEntry {
   title: string;
   organization: string;
-  type: 'Certificate of Participation' | 'Certificate of Completion'| 'In Progress';
+  type: 'Certificate of Participation' | 'Certificate of Completion';
   details?: string;
+  dateLabel?: string;
+  imageUrl?: string;
+  hasCertificateButton?: boolean;
 }
 
 export const PERSONAL_INFO = {
   name: 'Bhuvana Kruthi Bandarupalli',
   preferredName: 'Bhuvana Kruthi',
   primaryHeadline: 'Computer Science Engineering Student | AI/ML Enthusiast | Developer',
+  resumeHeadline: 'B.Tech CSE (AI/ML) Student | Software Developer | AI/ML Enthusiast',
   supportingText:
     'Building practical technology solutions through AI, software development, and real-world problem solving.',
-secondaryText:
-  'B.Tech CSE (AI/ML) student passionate about building, learning, collaborating, and turning ideas into working applications.',
+  secondaryText:
+    '2nd-year B.Tech CSE (AI/ML) student passionate about building, learning, collaborating, and turning ideas into working applications.',
   college: 'BVRIT Hyderabad College of Engineering for Women',
   degree: 'B.Tech — Computer Science and Engineering',
   specialization: 'Artificial Intelligence & Machine Learning',
-  yearStatus: 'Undergraduate',
-  email: '25wh1a6673@bvrithyderabad.edu.in',
+  yearStatus: '2nd Year',
+  email: 'bhuvanasrinu1998@gmail.com',
+  // Set exact college email & mobile number from your latest resume when available:
+  collegeEmail: '25wh1a6673@bvrithyderabad.edu.in',
+  mobileNumber: '',
   github: 'https://github.com/bhuvanasrinu1998',
   linkedin: 'https://www.linkedin.com/in/bhuvana-kruthi-bandarupalli-861b96377/',
   location: 'Hyderabad, India',
@@ -65,43 +78,67 @@ secondaryText:
 };
 
 export const ABOUT_TEXT = [
-  "I am a B.Tech student pursuing Computer Science and Engineering with a specialization in Artificial Intelligence & Machine Learning at BVRIT Hyderabad College of Engineering for Women.",
+  "I am a 2nd-year B.Tech student pursuing Computer Science and Engineering with a specialization in Artificial Intelligence & Machine Learning at BVRIT Hyderabad College of Engineering for Women.",
   "I enjoy building practical applications, exploring Artificial Intelligence and Machine Learning, and working across software and full-stack development. I am especially passionate about participating in hackathons and technical competitions, where I get to collaborate with multidisciplinary teams, rapidly experiment with new technologies, and tackle real-world problems.",
   "Participating in hackathons has given me invaluable hands-on opportunities to bridge the gap between classroom theory and real execution—taking a problem statement or idea from an initial concept to a functioning software prototype under time and design constraints."
 ];
 
-export const EDUCATION_DATA: EducationItem[] = [
+export const EDUCATION_DATA: EducationItem = {
+  degree: 'B.Tech — Computer Science and Engineering',
+  specialization: 'Artificial Intelligence & Machine Learning',
+  institution: 'BVRIT Hyderabad College of Engineering for Women',
+  yearStatus: '2nd Year Undergraduate Student',
+  cgpa: '8.34/10',
+  expectedGraduation: '2029',
+  focusAreas: [
+    'Foundational Computer Science: Data Structures, Algorithms, Object-Oriented Programming (Java/Python)',
+    'AI/ML Foundations: Artificial Intelligence concepts, Machine Learning workflows, and recommendation logic',
+    'Database & Systems: Relational Database Management Systems (SQL/MySQL) and operating principles',
+    'Applied Software: Web development architectures, REST APIs, and collaborative version control (Git)'
+  ]
+};
+
+export const EDUCATION_ENTRIES = [
   {
+    type: 'formal',
     institution: 'BVRIT Hyderabad College of Engineering for Women',
-    duration: 'August 2025 – Present',
-    qualification: 'B.Tech — Computer Science and Engineering (AI/ML)',
+    period: 'August 2025 – Present',
     score: 'CGPA: 8.34',
-    description:
-      'Pursuing undergraduate studies with a focus on Computer Science, Artificial Intelligence, and Machine Learning. Building strong foundations in software development, problem solving, databases, and applied AI/ML.',
+    qualification: 'B.Tech — Computer Science and Engineering (AI/ML)',
+    description: 'Pursuing undergraduate studies with a focus on Computer Science, Artificial Intelligence, and Machine Learning. Building strong foundations in software development, problem solving, databases, and applied AI/ML.'
   },
   {
+    type: 'formal',
     institution: 'NxtWave — CCBP 4.0 Academy',
-    duration: 'March 2026 – Present',
+    period: 'March 2026 – Present',
+    score: '',
     qualification: 'Full Stack Web Development — Industry-Ready Trainee',
-    description:
-      'Developing practical full-stack web development skills through hands-on learning, coding practice, and application development with modern web technologies.',
+    description: 'Developing practical full-stack web development skills through hands-on learning, coding practice, and application development with modern web technologies.'
   },
   {
+    type: 'formal',
     institution: 'SR Junior College',
-    duration: 'June 2023 – March 2025',
-    qualification: 'Intermediate Education — Classes 11 & 12',
+    period: 'June 2023 – March 2025',
     score: 'Percentage: 93.1%',
-    description:
-      'Completed intermediate education with strong foundational coursework in Mathematics, Physics, and Chemistry.',
+    qualification: 'Intermediate Education — Classes 11 & 12',
+    description: 'Completed intermediate education with strong foundational coursework in Mathematics, Physics, and Chemistry.'
   },
   {
+    type: 'formal',
     institution: 'Sri Chaitanya International Olympiad School',
-    duration: 'June 2022 – April 2023',
-    qualification: 'Higher Secondary Education',
+    period: 'June 2022 – April 2023',
     score: 'GPA: 9.2',
-    description:
-      'Completed higher secondary education with a strong academic foundation and emphasis on core subjects and analytical learning.',
+    qualification: 'Higher Secondary Education',
+    description: 'Completed higher secondary education with a strong academic foundation and emphasis on core subjects and analytical learning.'
   },
+  {
+    type: 'nss',
+    institution: 'BVRIT Hyderabad College of Engineering for Women',
+    period: '',
+    score: 'Role: Member',
+    qualification: 'National Service Scheme (NSS)',
+    description: 'Active volunteer member participating in institutional social welfare initiatives, community outreach programs, and civic engagement activities organized by the college NSS cell.'
+  }
 ];
 
 export const FEATURED_PROJECTS: Project[] = [
@@ -202,6 +239,30 @@ export const HACKATHONS_DATA: HackathonEntry[] = [
     role: 'Individual Participant',
     focus: 'Participated in the full-stack web and e-commerce engineering challenge as an individual developer.',
     participationNote: 'Hands-on individual technical challenge building and testing frontend state, responsive UX, and catalog interfaces.'
+  },
+  {
+    eventName: 'hackFront India – Edition 01, 2026',
+    eventSubtitle: 'A Nationwide Innovation League',
+    team: 'TETRATECHS',
+    role: 'Team Member',
+    focus: 'Collaborative innovation, technical problem-solving, and developing solutions to real-world challenges.',
+    participationNote: 'Participated in a nationwide innovation league focused on teamwork, creativity, and technology-driven solutions.'
+  },
+  {
+    eventName: "NRCM's CodeStorm 2K26",
+    eventSubtitle: '36-Hour National Level Hackathon',
+    organization: 'Narsimha Reddy Engineering College',
+    role: 'Participant',
+    focus: 'Rapid prototyping, technical problem-solving, and collaborative application development.',
+    participationNote: 'Participated in an intensive 36-hour national-level hackathon organized by the Career Development Centre.'
+  },
+  {
+    eventName: 'HackWithHyderabad 3.0',
+    eventSubtitle: '8-Hour Technology Hackathon',
+    organization: 'Hack With India × Devnovate',
+    role: 'Participant',
+    focus: 'Technology-driven innovation, rapid ideation, and collaborative problem-solving.',
+    participationNote: 'Participated in an 8-hour technology hackathon organized by Hack With India and Devnovate at Microsoft Office, Hyderabad.'
   }
 ];
 
@@ -237,10 +298,30 @@ export const CERTIFICATIONS_DATA: CertificationEntry[] = [
     details: 'Participated in institutional TEDx innovation & thought-leadership conference.'
   },
   {
-    title: 'Google DeepMind Learning Track',
-    organization: 'Google DeepMind',
-    type: 'In Progress',
-    details:'Currently pursuing the Google DeepMind Learning Track to strengthen foundational and applied AI knowledge.',
+    title: 'hackFront India – Edition 01, 2026',
+    organization: 'hackFront India',
+    type: 'Certificate of Participation',
+    details: 'Team: TETRATECHS – Participated in a nationwide innovation league focused on innovation, collaboration, and problem-solving. Issue Date: 1 December 2026.',
+    dateLabel: 'Issue Date: 1 December 2026',
+    imageUrl: 'certificates/hackfront-india-2026.png',
+    hasCertificateButton: true
+  },
+  {
+    title: "NRCM's CodeStorm 2K26",
+    organization: 'Narsimha Reddy Engineering College',
+    type: 'Certificate of Participation',
+    details: "Participated in NRCM's CodeStorm 2K26 – A 36-hour National Level Hackathon organized by the Career Development Centre. Event Dates: 30 September – 1 October 2026.",
+    dateLabel: 'Event Dates: 30 September – 1 October 2026',
+    imageUrl: 'certificates/nrcm-codestorm-2k26.png',
+    hasCertificateButton: true
+  },
+  {
+    title: 'HackWithHyderabad 3.0',
+    organization: 'Hack With India × Devnovate',
+    type: 'Certificate of Participation',
+    dateLabel: 'Event Date: 3 October 2026',
+    imageUrl: 'certificates/hackwithhyderabad-3.png',
+    hasCertificateButton: true
   }
 ];
 
@@ -275,11 +356,6 @@ export const SKILLS_DATA: SkillGroup[] = [
     category: 'Tools & Workflow',
     skills: ['Git', 'GitHub', 'VS Code', 'REST APIs'],
     note: 'Collaborative version control and API communication tools'
-  },
-    {
-    category: 'Languages',
-    skills: ['English', 'Telugu'],
-    note: 'Languages I use for communication, collaboration, and learning.',
   }
 ];
 

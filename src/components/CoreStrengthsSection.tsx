@@ -39,7 +39,7 @@ export const CoreStrengthsSection: React.FC<CoreStrengthsSectionProps> = ({ isDa
           <h2 className="text-2xl sm:text-4xl font-display font-bold tracking-tight text-balance">
             Core Strengths & Collaboration
           </h2>
-          <p className="text-sm text-slate-400 max-w-2xl mt-2 leading-relaxed">
+          <p className={`text-sm max-w-2xl mt-2 leading-relaxed ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
             Interpersonal, problem-solving, and team qualities refined during fast-paced hackathon sprints and collegiate development.
           </p>
         </div>
@@ -58,15 +58,15 @@ export const CoreStrengthsSection: React.FC<CoreStrengthsSectionProps> = ({ isDa
                     : 'bg-white border-slate-200 hover:border-slate-300 shadow-sm'
                 }`}
               >
-                <div className="p-2.5 rounded-xl bg-cyan-500/10 text-cyan-400 w-fit mb-3">
+                <div className="p-2.5 rounded-xl bg-cyan-500/10 text-cyan-500 w-fit mb-3">
                   <Icon className="w-4 h-4" />
                 </div>
 
-                <h3 className="text-sm font-display font-bold text-slate-100 mb-1.5">
+                <h3 className={`text-sm font-display font-bold mb-1.5 ${isDark ? 'text-slate-100' : 'text-slate-900'}`}>
                   {strength.name}
                 </h3>
 
-                <p className="text-xs text-slate-400 leading-relaxed">
+                <p className={`text-xs leading-relaxed ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
                   {strength.desc}
                 </p>
               </div>

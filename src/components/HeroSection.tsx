@@ -41,7 +41,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isDark, onOpenResume }
           <span className="inline-block w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
           <span>BVRIT Hyderabad College of Engineering for Women</span>
           <span aria-hidden="true" className="text-slate-600">·</span>
-          <span>B.Tech CSE (AI/ML)</span>
+          <span>2nd-Year B.Tech CSE (AI/ML)</span>
         </div>
 
         {/* Primary Name */}
@@ -70,12 +70,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isDark, onOpenResume }
         </div>
 
         {/* Supporting text */}
-        <p className="max-w-2xl mx-auto text-sm sm:text-base text-slate-300 leading-relaxed mb-4 text-balance">
+        <p className={`max-w-2xl mx-auto text-sm sm:text-base leading-relaxed mb-4 text-balance ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>
           {PERSONAL_INFO.supportingText}
         </p>
 
         {/* Short secondary line */}
-        <p className="max-w-xl mx-auto text-xs sm:text-sm text-slate-400 leading-relaxed mb-10 text-balance font-mono">
+        <p className={`max-w-xl mx-auto text-xs sm:text-sm leading-relaxed mb-10 text-balance font-mono ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
           {PERSONAL_INFO.secondaryText}
         </p>
 
@@ -94,10 +94,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isDark, onOpenResume }
             className={`flex items-center gap-2 px-6 py-3 text-xs sm:text-sm font-semibold rounded-xl border transition-all transform hover:-translate-y-0.5 ${
               isDark
                 ? 'border-slate-700 bg-slate-900/60 hover:bg-slate-800 text-slate-200'
-                : 'border-slate-300 bg-white hover:bg-slate-50 text-slate-800'
+                : 'border-slate-300 bg-white hover:bg-slate-50 text-slate-800 shadow-xs'
             }`}
           >
-            <FileText className="w-4 h-4 text-cyan-400" />
+            <FileText className="w-4 h-4 text-cyan-500" />
             <span>View Resume</span>
           </button>
 
@@ -106,49 +106,49 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isDark, onOpenResume }
             className={`flex items-center gap-2 px-6 py-3 text-xs sm:text-sm font-semibold rounded-xl border transition-all transform hover:-translate-y-0.5 ${
               isDark
                 ? 'border-slate-800 hover:border-slate-700 text-slate-300 hover:text-white'
-                : 'border-slate-200 hover:border-slate-300 text-slate-700 hover:text-slate-900'
+                : 'border-slate-300 bg-white hover:bg-slate-50 text-slate-700 hover:text-slate-900 shadow-xs'
             }`}
           >
-            <Send className="w-4 h-4 text-indigo-400" />
+            <Send className="w-4 h-4 text-indigo-500" />
             <span>Let's Connect</span>
           </a>
         </div>
 
         {/* Social Icons & Email Quick Copy */}
-        <div className="flex items-center justify-center gap-6 text-xs text-slate-400">
+        <div className={`flex items-center justify-center gap-6 text-xs ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
           <a
             href={PERSONAL_INFO.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1.5 hover:text-cyan-400 transition-colors py-1"
+            className="flex items-center gap-1.5 hover:text-cyan-500 transition-colors py-1 font-medium"
           >
             <Github className="w-4 h-4" />
             <span>GitHub</span>
           </a>
 
-          <span aria-hidden="true" className="text-slate-700">·</span>
+          <span aria-hidden="true" className={isDark ? 'text-slate-700' : 'text-slate-300'}>·</span>
 
           <a
             href={PERSONAL_INFO.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1.5 hover:text-cyan-400 transition-colors py-1"
+            className="flex items-center gap-1.5 hover:text-cyan-500 transition-colors py-1 font-medium"
           >
             <Linkedin className="w-4 h-4" />
             <span>LinkedIn</span>
           </a>
 
-          <span aria-hidden="true" className="text-slate-700">·</span>
+          <span aria-hidden="true" className={isDark ? 'text-slate-700' : 'text-slate-300'}>·</span>
 
           <button
             onClick={handleCopyEmail}
-            className="flex items-center gap-1.5 hover:text-cyan-400 transition-colors py-1 cursor-pointer"
+            className="flex items-center gap-1.5 hover:text-cyan-500 transition-colors py-1 cursor-pointer font-medium"
             title="Click to copy email address"
           >
             {emailCopied ? (
               <>
-                <Check className="w-4 h-4 text-emerald-400" />
-                <span className="text-emerald-400 font-medium">Copied!</span>
+                <Check className="w-4 h-4 text-emerald-500" />
+                <span className="text-emerald-500 font-semibold">Copied!</span>
               </>
             ) : (
               <>
@@ -160,11 +160,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isDark, onOpenResume }
         </div>
 
         {/* Subtle technical micro-element (code snippet hint, no photos) */}
-        <div className="mt-12 inline-flex items-center gap-3 px-4 py-2 rounded-xl border border-slate-800/80 bg-slate-950/40 text-[11px] font-mono text-slate-400">
-          <Terminal className="w-3.5 h-3.5 text-cyan-400" />
+        <div className={`mt-12 inline-flex items-center gap-3 px-4 py-2 rounded-xl border text-[11px] font-mono ${
+          isDark
+            ? 'border-slate-800/80 bg-slate-950/40 text-slate-400'
+            : 'border-slate-300 bg-white text-slate-700 shadow-xs'
+        }`}>
+          <Terminal className="w-3.5 h-3.5 text-cyan-500" />
           <span>target: Microsoft Technical Evaluation & Hackathon Showcase</span>
-          <span className="text-slate-600">|</span>
-          <span className="text-emerald-400">status: actively building & learning</span>
+          <span className={isDark ? 'text-slate-600' : 'text-slate-300'}>|</span>
+          <span className="text-emerald-500 font-semibold">status: active 2nd-year student</span>
         </div>
       </div>
     </section>

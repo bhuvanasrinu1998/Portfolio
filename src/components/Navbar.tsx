@@ -66,7 +66,7 @@ export const Navbar: React.FC<NavbarProps> = ({ isDark, onToggleTheme, onOpenRes
           <span className={isDark ? 'text-white' : 'text-slate-900'}>
             Bhuvana Kruthi
           </span>
-          <span className="hidden sm:inline text-xs font-mono text-slate-400 font-normal">
+          <span className={`hidden sm:inline text-xs font-mono font-normal ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
             · 2nd-Year B.Tech
           </span>
         </a>
