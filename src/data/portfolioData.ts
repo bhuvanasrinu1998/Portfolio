@@ -130,14 +130,6 @@ export const EDUCATION_ENTRIES = [
     score: 'GPA: 9.2',
     qualification: 'Higher Secondary Education',
     description: 'Completed higher secondary education with a strong academic foundation and emphasis on core subjects and analytical learning.'
-  },
-  {
-    type: 'nss',
-    institution: 'BVRIT Hyderabad College of Engineering for Women',
-    period: '',
-    score: 'Role: Member',
-    qualification: 'National Service Scheme (NSS)',
-    description: 'Active volunteer member participating in institutional social welfare initiatives, community outreach programs, and civic engagement activities organized by the college NSS cell.'
   }
 ];
 
